@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>요괴들의 서울살이 : 쉐어하우스</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FFF8EE;
+  --ink: #1A1208;
+  --red: #C8401A;
+  --gold: #D4860A;
+  --sage: #4A6741;
+  --dusty: #8C6D52;
+  --pale: #F5ECD8;
+  --muted: #7A6A55;
+  --pink: #E8A0A0;
+  --border: #D4C4A8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--cream);
+  border-bottom: 1.5px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  font-family: 'Gowun Batang', serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--ink); letter-spacing: 0.05em;
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 0; }
+.nav-links button {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; color: var(--muted);
+  padding: 8px 16px; border-radius: 20px;
+  transition: all 0.2s;
+}
+.nav-links button:hover, .nav-links button.active {
+  color: var(--ink); background: var(--pale);
+}
+.nav-links button.active { font-weight: 500; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ======================== HOME ======================== */
+.home-hero {
+  min-height: calc(100vh - 60px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+.hero-deco {
+  position: absolute;
+  font-size: 120px; opacity: 0.06;
+  user-select: none; pointer-events: none;
+}
+.hero-deco.tl { top: 2rem; left: 2rem; transform: rotate(-15deg); }
+.hero-deco.tr { top: 2rem; right: 2rem; transform: rotate(15deg); }
+.hero-deco.bl { bottom: 2rem; left: 2rem; transform: rotate(10deg); }
+.hero-deco.br { bottom: 2rem; right: 2rem; transform: rotate(-10deg); }
+
+.hero-badge {
+  display: inline-block;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 12px; color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: clamp(36px, 7vw, 72px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title em { color: var(--red); font-style: normal; }
+.hero-sub {
+  font-family: 'Gowun Batang', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  color: var(--dusty);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-desc {
+  font-size: 14px; color: var(--muted); line-height: 1.9;
+  max-width: 440px; margin: 0 auto 2.5rem;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.hero-chars {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s 0.35s ease both;
+}
+.hero-char-chip {
+  background: var(--pale);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 8px 14px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.hero-char-chip:hover { transform: translateY(-3px) scale(1.1); background: white; }
+
+.hero-btns {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.btn-primary {
+  background: var(--ink); color: var(--cream);
+  border: none; border-radius: 24px;
+  padding: 14px 32px; font-size: 14px; font-weight: 500;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--ink);
+  border: 1.5px solid var(--border); border-radius: 24px;
+  padding: 13px 28px; font-size: 14px;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+}
+.btn-secondary:hover { background: var(--pale); transform: translateY(-1px); }
+
+.home-preview {
+  padding: 4rem 2rem;
+  max-width: 900px; margin: 0 auto;
+}
+.section-label {
+  font-size: 11px; letter-spacing: 0.15em; color: var(--muted);
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+.home-char-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+.home-char-mini {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.home-char-mini:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.home-char-mini .emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+.home-char-mini .cname { font-size: 14px; font-weight: 500; display: block; margin-bottom: 3px; }
+.home-char-mini .cage { font-size: 11px; color: var(--muted); }
+
+/* ======================== CHARACTERS ======================== */
+.chars-page { padding: 3rem 2rem; max-width: 960px; margin: 0 auto; }
+.page-header {
+  text-align: center; margin-bottom: 3rem;
+}
+.page-header h1 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 36px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.page-header p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.char-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.char-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+.char-card-top {
+  padding: 2rem 1.5rem 1.25rem;
+  text-align: center;
+  border-bottom: 1.5px solid var(--border);
+  position: relative;
+}
+.char-card-rank {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--pale); border: 1px solid var(--border);
+  border-radius: 12px; padding: 3px 10px;
+  font-size: 11px; color: var(--muted);
+}
+.char-card-emoji { font-size: 52px; display: block; margin-bottom: 12px; }
+.char-card-name {
+  font-family: 'Gowun Batang', serif;
+  font-size: 22px; font-weight: 700; margin-bottom: 2px;
+}
+.char-card-real { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.char-card-role {
+  display: inline-block;
+  font-size: 11px;
+  border-radius: 12px;
+  padding: 4px 14px;
+  font-weight: 500;
+}
+
+.char-card-body { padding: 1.25rem 1.5rem; }
+.char-card-desc { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+
+.char-info-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.char-tag {
+  background: var(--pale);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 11px; color: var(--dusty);
+}
+.char-card-room {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); line-height: 1.7;
+}
+.char-card-room strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: 3px; font-size: 11px; letter-spacing: 0.05em; }
+
+/* COLORS per character */
+.c-maeryeong .char-card-role { background: #F5F5F5; color: #555; }
+.c-daeha .char-card-role { background: #E1F5EE; color: #0F6E56; }
+.c-gumihee .char-card-role { background: #FBE8F0; color: #993556; }
+.c-mokjeong .char-card-role { background: #EAF3DE; color: #3B6D11; }
+.c-kimhyun .char-card-role { background: #FAECE7; color: #993C1D; }
+.c-seori .char-card-role { background: #FAEEDA; color: #854F0B; }
+
+/* ======================== WORLD ======================== */
+.world-page { padding: 3rem 2rem; max-width: 840px; margin: 0 auto; }
+
+.world-section {
+  margin-bottom: 3rem;
+}
+.world-section-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.world-section-title span { font-size: 20px; }
+
+.world-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.world-card h3 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 17px; font-weight: 700;
+  margin-bottom: 8px;
+}
+.world-card p {
+  font-size: 14px; color: var(--muted); line-height: 1.9;
+}
+
+.house-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.room-box {
+  background: var(--pale);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.room-box .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+.room-box .rname { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.room-box .rstyle { font-size: 11px; color: var(--muted); }
+.room-roof {
+  grid-column: 1 / -1;
+  background: #EFF6EA;
+  border-color: #B8D4A8;
+}
+
+.relation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.relation-item {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 13px;
+}
+.relation-item .pair { font-weight: 500; margin-bottom: 5px; font-size: 14px; }
+.relation-item .rel-desc { color: var(--muted); line-height: 1.7; }
+
+.keyword-cloud {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.kw-tag {
+  background: var(--pale);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 13px; color: var(--dusty);
+  font-family: 'Gowun Batang', serif;
+}
+
+/* ======================== QUIZ ======================== */
+.quiz-page { padding: 3rem 2rem; max-width: 600px; margin: 0 auto; }
+
+.quiz-start {
+  text-align: center;
+}
+.quiz-start-emoji { font-size: 64px; display: block; margin-bottom: 1.5rem; }
+.quiz-start h2 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 28px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.quiz-start p { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; }
+
+.quiz-progress-wrap { margin-bottom: 1.5rem; }
+.quiz-progress-info {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--muted); margin-bottom: 8px;
+}
+.quiz-progress-track {
+  height: 6px; background: var(--pale); border-radius: 3px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.quiz-progress-bar {
+  height: 100%; background: var(--ink); border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.quiz-q-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.quiz-q-num { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 10px; }
+.quiz-q-text {
+  font-family: 'Gowun Batang', serif;
+  font-size: 20px; font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.quiz-choices { display: flex; flex-direction: column; gap: 10px; }
+.quiz-choice {
+  background: var(--pale);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  text-align: left;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px; color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1.6;
+}
+.quiz-choice:hover { background: white; border-color: var(--dusty); transform: translateX(4px); }
+.quiz-choice.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+/* RESULT */
+.quiz-result { text-align: center; }
+.result-top {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  margin-bottom: 1rem;
+}
+.result-emoji { font-size: 80px; display: block; margin-bottom: 1rem; }
+.result-label { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 8px; }
+.result-name {
+  font-family: 'Gowun Batang', serif;
+  font-size: 32px; font-weight: 700; margin-bottom: 4px;
+}
+.result-full { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.result-badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-size: 12px; font-weight: 500;
+  margin-bottom: 16px;
+}
+.result-desc { font-size: 14px; color: var(--muted); line-height: 1.9; }
+
+.result-details {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 1rem;
+}
+.result-detail-item {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+.result-detail-item .dlabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.05em; }
+.result-detail-item .dval { font-size: 14px; font-weight: 500; }
+
+.result-room {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.result-room .rlabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.05em; }
+.result-room .rtext { font-size: 13px; color: var(--ink); line-height: 1.8; }
+
+.result-btn-row { display: flex; flex-direction: column; gap: 10px; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeUp 0.5s ease both; }
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1.5px solid var(--border);
+  margin: 3rem 0;
+}
+
+@media (max-width: 600px) {
+  .house-layout { grid-template-columns: 1fr 1fr; }
+  .relation-grid { grid-template-columns: 1fr; }
+  .result-details { grid-template-columns: 1fr; }
+  nav { padding: 0 1rem; }
+  .nav-logo { font-size: 13px; }
+  .nav-links button { padding: 6px 10px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">요괴들의 서울살이 <span>:)</span></div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home', this)">홈</button>
+    <button onclick="showPage('characters', this)">캐릭터</button>
+    <button onclick="showPage('world', this)">세계관</button>
+    <button onclick="showPage('quiz', this)">유형테스트</button>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <div class="hero-deco tl">🦊</div>
+    <div class="hero-deco tr">🌳</div>
+    <div class="hero-deco bl">🐘</div>
+    <div class="hero-deco br">🦌</div>
+    <div class="hero-badge">서울 어딘가의 낡은 집</div>
+    <h1 class="hero-title">요괴들의 <em>서울살이</em></h1>
+    <p class="hero-sub">쉐어하우스</p>
+    <p class="hero-desc">도시 한 켠의 낡은 집에 모여 사는 여섯 요괴들.<br>매령, 대하, 구미희, 목정훈, 김현야호, 설이.<br>어쩌다 보니 함께 살게 된 이 아이들의 일상.</p>
+    <div class="hero-chars">
+      <div class="hero-char-chip" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">🦊</div>
+      <div class="hero-char-chip" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">🦐</div>
+      <div class="hero-char-chip" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">🐾</div>
+      <div class="hero-char-chip" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">🌳</div>
+      <div class="hero-char-chip" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">🦌</div>
+      <div class="hero-char-chip" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">🐘</div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goQuiz()">내 요괴 유형 찾기 →</button>
+      <button class="btn-secondary" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">캐릭터 보기</button>
+    </div>
+  </div>
+
+  <div class="home-preview">
+    <div class="section-label">쉐어하우스 식구들</div>
+    <div class="home-char-row">
+      <div class="home-char-mini" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">
+        <span class="emoji">🦊</span>
+        <span class="cname">매령</span>
+        <span class="cage">첫째 · 38세</span>
+      </div>
+      <div class="home-char-mini" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">
+        <span class="emoji">🦐</span>
+        <span class="cname">대하</span>
+        <span class="cage">둘째 · 연령불명</span>
+      </div>
+      <div class="home-char-mini" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">
+        <span class="emoji">🐾</span>
+        <span class="cname">구미희</span>
+        <span class="cage">셋째 · 23세</span>
+      </div>
+      <div class="home-char-mini" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">
+        <span class="emoji">🌳</span>
+        <span class="cname">목정훈</span>
+        <span class="cage">넷째 · 33세</span>
+      </div>
+      <div class="home-char-mini" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">
+        <span class="emoji">🦌</span>
+        <span class="cname">김현야호</span>
+        <span class="cage">다섯째 · 25세</span>
+      </div>
+      <div class="home-char-mini" onclick="showPage('characters', document.querySelector('.nav-links button:nth-child(2)'))">
+        <span class="emoji">🐘</span>
+        <span class="cname">설이</span>
+        <span class="cage">막내 · 7세</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHARACTERS ===== -->
+<div id="page-characters" class="page">
+  <div class="chars-page">
+    <div class="page-header">
+      <h1>쉐어하우스 식구들</h1>
+      <p>서울 어딘가, 낡은 집에 함께 사는 여섯 요괴들을 소개합니다.</p>
+    </div>
+    <div class="char-grid">
+
+      <div class="char-card c-maeryeong">
+        <div class="char-card-top">
+          <span class="char-card-rank">첫째</span>
+          <span class="char-card-emoji">🦊</span>
+          <div class="char-card-name">매령</div>
+          <div class="char-card-real">매구 · 38세</div>
+          <span class="char-card-role">고민 상담 & 조언</span>
+        </div>
+        <div class="char-card-body">
+          <p class="char-card-desc">겉으로는 정 없고 딱딱해 보이지만 속은 따뜻하고 잘 챙겨주는 첫째 언니. 말은 직접적이고 냉정해 보여도 결국 다 챙겨주고 있다.</p>
+          <div class="char-info-row">
+            <span class="char-tag">직접적인 말투</span>
+            <span class="char-tag">속은 따뜻함</span>
+            <span class="char-tag">현실 조언</span>
+          </div>
+          <div class="char-card-room">
+            <strong>방 스타일</strong>
+            화이트 & 블랙. 군더더기 없이 깔끔하게 정리된 미니멀 공간.
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card c-daeha">
+        <div class="char-card-top">
+          <span class="char-card-rank">둘째</span>
+          <span class="char-card-emoji">🦐</span>
+          <div class="char-card-name">대하</div>
+          <div class="char-card-real">거대하 · 연령 불명</div>
+          <span class="char-card-role">묵묵한 버팀목</span>
+        </div>
+        <div class="char-card-body">
+          <p class="char-card-desc">귀엽고 짧뚱한 새우지만 화나면 개무서운 존재. 말이 없고 묵묵하지만 어느새 곁에 있어주는 든든한 친구. 매령과 오랜 친구 사이.</p>
+          <div class="char-info-row">
+            <span class="char-tag">과묵함</span>
+            <span class="char-tag">든든한 존재</span>
+            <span class="char-tag">화나면 무서움</span>
+          </div>
+          <div class="char-card-room">
+            <strong>방 스타일</strong>
+            방이 없다. 지붕 전체가 대하의 공간. 날씨 좋은 날엔 기와 위에서 낮잠.
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card c-gumihee">
+        <div class="char-card-top">
+          <span class="char-card-rank">셋째</span>
+          <span class="char-card-emoji">🐾</span>
+          <div class="char-card-name">구미희</div>
+          <div class="char-card-real">구미호 · 23세</div>
+          <span class="char-card-role">현실 여고생 MZ</span>
+        </div>
+        <div class="char-card-body">
+          <p class="char-card-desc">꼬리 9개가 다 나와 있는 귀여운 여우. 아직 철이 덜 들었고 MZ 직장인 감성 가득. 현실 여고생처럼 투정도 많지만 그게 매력 포인트.</p>
+          <div class="char-info-row">
+            <span class="char-tag">발랄함</span>
+            <span class="char-tag">쉽게 삐짐</span>
+            <span class="char-tag">트렌드 파악</span>
+          </div>
+          <div class="char-card-room">
+            <strong>방 스타일</strong>
+            핑크 포인트 소녀방. 인형이 넘치고 침대엔 텐트가 쳐져 있다.
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card c-mokjeong">
+        <div class="char-card-top">
+          <span class="char-card-rank">넷째</span>
+          <span class="char-card-emoji">🌳</span>
+          <div class="char-card-name">목정훈</div>
+          <div class="char-card-real">목정 · 33세</div>
+          <span class="char-card-role">다정한 꼰대 선배</span>
+        </div>
+        <div class="char-card-body">
+          <p class="char-card-desc">그루트 같은 나무 모습의 목정. 다정한 대학 선배 느낌이지만 세상 돌아가는 건 잘 모르고 꼰대 바이브가 있다. 설이의 조수(?)로 잘 꾸중한다.</p>
+          <div class="char-info-row">
+            <span class="char-tag">다정함</span>
+            <span class="char-tag">세상물정 모름</span>
+            <span class="char-tag">농사 & 자연</span>
+          </div>
+          <div class="char-card-room">
+            <strong>방 스타일</strong>
+            우드 클래식. 나무 가구와 식물로 가득하고 은은한 흙냄새가 난다.
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card c-kimhyun">
+        <div class="char-card-top">
+          <span class="char-card-rank">다섯째</span>
+          <span class="char-card-emoji">🦌</span>
+          <div class="char-card-name">김현야호</div>
+          <div class="char-card-real">김현감호 · 25세</div>
+          <span class="char-card-role">성숙한 둘째언니</span>
+        </div>
+        <div class="char-card-body">
+          <p class="char-card-desc">귀가 살짝 나온 꽃사슴 같은 인상. 나이에 비해 성숙하고 차분하며 구미희의 투정을 잘 받아주는 둘째언니 스타일. 스스로는 '김현'이라고 소개.</p>
+          <div class="char-info-row">
+            <span class="char-tag">온화함</span>
+            <span class="char-tag">경청 & 공감</span>
+            <span class="char-tag">너무 참음</span>
+          </div>
+          <div class="char-card-room">
+            <strong>방 스타일</strong>
+            아이보리 깔끔한 방. 정돈된 책상, 따뜻한 조명, 잔잔한 음악.
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card c-seori">
+        <div class="char-card-top">
+          <span class="char-card-rank">막내</span>
+          <span class="char-card-emoji">🐘</span>
+          <div class="char-card-name">설이</div>
+          <div class="char-card-real">불가사리 · 7세</div>
+          <span class="char-card-role">사고뭉치 막내</span>
+        </div>
+        <div class="char-card-body">
+          <p class="char-card-desc">강아지 크기만한 귀여운 코끼리. 살림살이를 다 먹어버리는 사고뭉치. 목정훈의 조수로 꾸중을 많이 듣지만 정작 본인은 신나게 살고 있음.</p>
+          <div class="char-info-row">
+            <span class="char-tag">에너지 폭발</span>
+            <span class="char-tag">뭐든 먹기</span>
+            <span class="char-tag">사고 전문</span>
+          </div>
+          <div class="char-card-room">
+            <strong>방 스타일</strong>
+            개집 크기의 작은 집. 구석에 있지만 본인은 아늑하다고 함.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== WORLD ===== -->
+<div id="page-world" class="page">
+  <div class="world-page">
+    <div class="page-header">
+      <h1>세계관 & 스토리</h1>
+      <p>요괴들의 서울살이, 그 배경과 이야기.</p>
+    </div>
+
+    <div class="world-section">
+      <div class="world-section-title"><span>🏚️</span> 쉐어하우스 소개</div>
+      <div class="world-card">
+        <h3>서울 어딘가, 낡은 집 한 채</h3>
+        <p>현대 서울 한 켠에 있는 낡고 오래된 한옥 쉐어하우스. 인간들 눈에는 그냥 빈집처럼 보이지만, 사실 이 집에는 여섯 명의 요괴들이 살고 있다. 저마다 다른 시대, 다른 곳에서 살아왔지만 어쩌다 보니 이 집에 모이게 됐다. 모아둔 돈이 어느 정도 있어 일을 하진 않지만 농사를 짓고 사냥을 하면서 생활한다.</p>
+      </div>
+    </div>
+
+    <div class="world-section">
+      <div class="world-section-title"><span>🛏️</span> 집 구조</div>
+      <div class="house-layout">
+        <div class="room-box room-roof">
+          <span class="emoji">🦐</span>
+          <div class="rname">지붕</div>
+          <div class="rstyle">대하의 공간</div>
+        </div>
+        <div class="room-box">
+          <span class="emoji">🦊</span>
+          <div class="rname">매령의 방</div>
+          <div class="rstyle">화이트 & 블랙</div>
+        </div>
+        <div class="room-box">
+          <span class="emoji">🐾</span>
+          <div class="rname">구미희의 방</div>
+          <div class="rstyle">핑크 소녀방</div>
+        </div>
+        <div class="room-box">
+          <span class="emoji">🌳</span>
+          <div class="rname">목정훈의 방</div>
+          <div class="rstyle">우드 클래식</div>
+        </div>
+        <div class="room-box">
+          <span class="emoji">🦌</span>
+          <div class="rname">김현야호의 방</div>
+          <div class="rstyle">아이보리</div>
+        </div>
+        <div class="room-box">
+          <span class="emoji">🐘</span>
+          <div class="rname">설이의 집</div>
+          <div class="rstyle">개집 사이즈</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="world-section">
+      <div class="world-section-title"><span>💬</span> 관계도</div>
+      <div class="relation-grid">
+        <div class="relation-item">
+          <div class="pair">🦊 매령 ↔ 🦐 대하</div>
+          <div class="rel-desc">오랜 친구 사이. 말이 없어도 서로를 잘 안다.</div>
+        </div>
+        <div class="relation-item">
+          <div class="pair">🦊 매령 → 🐾 구미희</div>
+          <div class="rel-desc">말은 안 해도 제일 잘 챙겨주는 첫째 언니.</div>
+        </div>
+        <div class="relation-item">
+          <div class="pair">🦌 김현 ↔ 🐾 구미희</div>
+          <div class="rel-desc">구미희의 투정을 가장 잘 받아주는 언니.</div>
+        </div>
+        <div class="relation-item">
+          <div class="pair">🌳 목정훈 → 🐘 설이</div>
+          <div class="rel-desc">조수와 상사(?) 설이를 제일 많이 꾸중하지만 제일 잘 챙긴다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="world-section">
+      <div class="world-section-title"><span>✨</span> 세계관 키워드</div>
+      <div class="keyword-cloud">
+        <span class="kw-tag">한국 전통 요괴</span>
+        <span class="kw-tag">현대 서울</span>
+        <span class="kw-tag">쉐어하우스</span>
+        <span class="kw-tag">일상물</span>
+        <span class="kw-tag">가족 같은 관계</span>
+        <span class="kw-tag">요괴 & 인간 공존</span>
+        <span class="kw-tag">캐릭터 IP</span>
+        <span class="kw-tag">코믹 & 따뜻함</span>
+      </div>
+    </div>
+
+    <div class="world-section">
+      <div class="world-section-title"><span>📖</span> 원전 요괴 소개</div>
+      <div class="world-card">
+        <h3>매구 (狐)</h3>
+        <p>한국 전통 설화 속 여우. 수백 년을 살며 사람으로 변신하는 능력을 지닌 영물. 꼬리의 수로 나이와 능력을 가늠할 수 있다.</p>
+      </div>
+      <div class="world-card">
+        <h3>거대하 (巨大蝦)</h3>
+        <p>거대한 새우 요괴. 수중을 지배하는 존재로 알려져 있으나, 이 집에서는 소형화된 귀여운 모습으로 지내고 있다.</p>
+      </div>
+      <div class="world-card">
+        <h3>구미호 (九尾狐)</h3>
+        <p>꼬리가 아홉 개 달린 여우. 매구보다 강한 힘을 지닌다고 알려져 있으나, 구미희는 아직 철이 덜 들었다.</p>
+      </div>
+      <div class="world-card">
+        <h3>목정 (木精)</h3>
+        <p>나무의 정령. 오래된 나무에 깃드는 존재로, 자연과 깊이 연결되어 있다. 목정훈의 본 모습은 그루트처럼 나무로 이루어진 형태.</p>
+      </div>
+      <div class="world-card">
+        <h3>김현감호 (金現感虎)</h3>
+        <p>고려 시대 설화 속 호랑이 신. 사람을 해치지 않는 온화한 호랑이로 알려져 있으며, 김현야호는 그 후손이다.</p>
+      </div>
+      <div class="world-card">
+        <h3>불가사리 (不可殺伊)</h3>
+        <p>쇠를 먹고 자라는 한국 전통 요괴. 살림살이를 다 먹어치우는 설이는 그 특성을 그대로 이어받았지만, 아직 어린 나이라 개집만한 크기다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="page-quiz" class="page">
+  <div class="quiz-page">
+
+    <div id="quiz-start-screen">
+      <div class="quiz-start">
+        <span class="quiz-start-emoji">🏚️</span>
+        <h2>쉐어하우스 입주 테스트</h2>
+        <p>나와 가장 닮은 요괴 룸메이트는 누구일까?<br>12가지 질문에 답하면 당신의 요괴 유형을 알려드립니다.</p>
+        <button class="btn-primary" onclick="startQuiz()">테스트 시작하기 →</button>
+      </div>
+    </div>
+
+    <div id="quiz-question-screen" style="display:none;">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-info">
+          <span id="q-label">질문 1 / 12</span>
+          <span id="q-pct">0%</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-bar" id="prog-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="quiz-q-card">
+        <div class="quiz-q-num" id="q-num">Q1</div>
+        <div class="quiz-q-text" id="q-text"></div>
+      </div>
+      <div class="quiz-choices" id="choices"></div>
+    </div>
+
+    <div id="quiz-result-screen" style="display:none;">
+      <div class="quiz-result">
+        <div class="result-top">
+          <span class="result-emoji" id="r-emoji"></span>
+          <div class="result-label" id="r-rank"></div>
+          <div class="result-name" id="r-name"></div>
+          <div class="result-full" id="r-full"></div>
+          <span class="result-badge" id="r-badge"></span>
+          <p class="result-desc" id="r-desc"></p>
+        </div>
+        <div class="result-details" id="r-details"></div>
+        <div class="result-room" id="r-room"></div>
+        <div class="result-btn-row">
+          <button class="btn-primary" onclick="copyResult()">결과 복사하기</button>
+          <button class="btn-secondary" onclick="startQuiz()">다시 테스트하기</button>
+        </div>
+        <div id="copy-msg" style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px;min-height:20px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const characters = {
+  maeryeong: {
+    name:"매령", fullName:"매령 (매구)", age:"38세", rank:"첫째",
+    avatar:"🦊", badgeText:"고민 상담 & 조언 담당",
+    badgeStyle:"background:#F5F5F5;color:#555;",
+    desc:"겉으로는 정 없고 딱딱해 보이지만 속은 따뜻하고 잘 챙겨주는 첫째 언니 스타일. 말은 직접적이고 냉정해 보여도 결국 다 챙겨주고 있다. 꼬리 하나로 성숙한 분위기를 풍기는 매구.",
+    room:"화이트 & 블랙의 미니멀한 방. 군더더기 없이 깔끔하게 정리되어 있다.",
+    traits:[["분위기","차갑고 성숙함"],["속마음","따뜻한 큰언니"],["특기","현실 조언"],["약점","표현이 서툶"]],
+  },
+  daeha: {
+    name:"대하", fullName:"대하 (거대하)", age:"연령 불명", rank:"둘째",
+    avatar:"🦐", badgeText:"묵묵한 버팀목",
+    badgeStyle:"background:#E1F5EE;color:#0F6E56;",
+    desc:"귀엽고 짧뚱한 새우지만 화나면 개무서운 존재. 말이 없고 묵묵하지만 어느새 곁에 있어주는 든든한 친구. 매령과 오랜 친구 사이. 방이 따로 없이 지붕에 서식.",
+    room:"방이 없다. 지붕 전체가 대하의 공간. 날씨 좋은 날은 기와 위에서 낮잠을 잔다.",
+    traits:[["분위기","과묵하고 든든함"],["속마음","다 알고 있음"],["특기","지붕 수리"],["약점","화나면 무서움"]],
+  },
+  gumihee: {
+    name:"구미희", fullName:"구미희 (구미호)", age:"23세", rank:"셋째",
+    avatar:"🐾", badgeText:"현실 여고생 MZ",
+    badgeStyle:"background:#FBE8F0;color:#993556;",
+    desc:"꼬리 9개가 다 나와 있는 귀여운 여우. 아직 철이 덜 들었고 MZ 직장인 감성 가득. 현실 여고생처럼 투정도 많지만 그게 매력 포인트.",
+    room:"핑크 포인트 소녀방. 인형이 넘치고 침대에는 텐트가 쳐져 있다.",
+    traits:[["분위기","발랄하고 엉뚱함"],["속마음","사랑받고 싶음"],["특기","SNS & 트렌드"],["약점","쉽게 삐짐"]],
+  },
+  mokjeong: {
+    name:"목정훈", fullName:"목정훈 (목정)", age:"33세", rank:"넷째",
+    avatar:"🌳", badgeText:"다정한 꼰대 선배",
+    badgeStyle:"background:#EAF3DE;color:#3B6D11;",
+    desc:"그루트 같은 나무 모습의 목정. 다정한 대학 선배 느낌이지만 세상 돌아가는 건 잘 모르고 꼰대 바이브가 있다. 설이의 조수로 설이를 자주 꾸중하지만 사실 제일 잘 챙겨준다.",
+    room:"우드 클래식 방. 나무 가구와 식물로 가득하고 은은한 흙냄새가 난다.",
+    traits:[["분위기","다정하고 느긋함"],["속마음","잔소리가 걱정"],["특기","농사 & 자연"],["약점","세상물정 모름"]],
+  },
+  kimhyun: {
+    name:"김현야호", fullName:"김현야호 (김현감호)", age:"25세", rank:"다섯째",
+    avatar:"🦌", badgeText:"성숙한 둘째언니",
+    badgeStyle:"background:#FAECE7;color:#993C1D;",
+    desc:"귀가 살짝 나온 꽃사슴 같은 인상. 나이에 비해 성숙하고 차분하며 구미희의 투정을 잘 받아주는 둘째언니 스타일. 스스로는 '김현'이라고 소개한다.",
+    room:"아이보리 깔끔한 방. 정돈된 책상, 따뜻한 조명, 잔잔한 음악이 흘러나온다.",
+    traits:[["분위기","온화하고 성숙함"],["속마음","다 이해함"],["특기","경청 & 공감"],["약점","너무 참음"]],
+  },
+  seori: {
+    name:"설이", fullName:"설이 (불가사리)", age:"7세", rank:"막내",
+    avatar:"🐘", badgeText:"사고뭉치 막내",
+    badgeStyle:"background:#FAEEDA;color:#854F0B;",
+    desc:"강아지 크기만한 귀여운 코끼리. 살림살이를 다 먹어버리는 사고뭉치. 목정훈의 조수로 꾸중을 많이 듣지만 정작 본인은 신나게 살고 있음. 쉐어하우스 최강 에너지.",
+    room:"개집 크기의 작은 집. 쉐어하우스 구석에 있지만 본인은 아늑하다고 함.",
+    traits:[["분위기","시끄럽고 에너지 넘침"],["속마음","놀고 싶음"],["특기","뭐든 먹기"],["약점","사고를 자주 침"]],
+  },
+};
+
+const questions = [
+  { text:"주말 아침, 나는 주로...", choices:[
+    {text:"일찍 일어나서 정돈된 하루를 시작한다", scores:{maeryeong:2,kimhyun:1}},
+    {text:"느긋하게 일어나 아무것도 안 한다", scores:{daeha:2,mokjeong:1}},
+    {text:"늦게까지 자다가 배고프면 일어난다", scores:{gumihee:2,seori:1}},
+    {text:"일찍 일어나서 밖에 나가거나 뭔가 하고 싶다", scores:{seori:2,gumihee:1}},
+  ]},
+  { text:"친구가 고민 상담을 하러 왔을 때, 나는...", choices:[
+    {text:"현실적인 해결책을 바로 제시한다", scores:{maeryeong:2}},
+    {text:"말없이 옆에서 들어준다", scores:{daeha:2,kimhyun:1}},
+    {text:"같이 화내주고 공감해준다", scores:{gumihee:2}},
+    {text:"선배 경험담을 나눠준다", scores:{mokjeong:2}},
+    {text:"조용히 끝까지 다 들어준다", scores:{kimhyun:2,daeha:1}},
+    {text:"해결보다 일단 같이 노는 걸 제안한다", scores:{seori:2}},
+  ]},
+  { text:"내 방 청소 스타일은...", choices:[
+    {text:"항상 깔끔하게 유지한다. 어질러지면 불안하다", scores:{maeryeong:2}},
+    {text:"적당히. 내가 찾을 수 있을 정도면 됨", scores:{daeha:2,mokjeong:1}},
+    {text:"물건이 많지만 내 나름의 질서가 있다", scores:{gumihee:2,seori:1}},
+    {text:"자연스럽고 따뜻한 분위기 우선", scores:{mokjeong:2,kimhyun:1}},
+    {text:"미니멀하게 필요한 것만 둔다", scores:{kimhyun:2,maeryeong:1}},
+    {text:"어질러도 신경 안 씀. 사는 게 먼저", scores:{seori:2}},
+  ]},
+  { text:"쉐어하우스에 새 룸메이트가 생겼다. 나는...", choices:[
+    {text:"공지 사항 정도만 알려주고 알아서 적응하길 기다린다", scores:{maeryeong:2}},
+    {text:"말 없이 옆에서 지켜보다 필요할 때 도와준다", scores:{daeha:2}},
+    {text:"먼저 말 걸고 빠르게 친해지려 한다", scores:{gumihee:2,seori:1}},
+    {text:"쉐어하우스 규칙부터 설명해준다", scores:{mokjeong:2,maeryeong:1}},
+    {text:"따뜻하게 맞이하고 불편한 건 없는지 챙긴다", scores:{kimhyun:2}},
+    {text:"당장 같이 놀자고 한다", scores:{seori:2,gumihee:1}},
+  ]},
+  { text:"스트레스를 받을 때 나는...", choices:[
+    {text:"혼자 조용히 해결하고 아무 내색도 안 한다", scores:{maeryeong:2,kimhyun:1}},
+    {text:"묵묵히 있다가 어느새 회복된다", scores:{daeha:2}},
+    {text:"대놓고 투정을 부린다", scores:{gumihee:2}},
+    {text:"자연 속에 나가거나 식물을 만진다", scores:{mokjeong:2}},
+    {text:"조용히 혼자 시간을 갖는다", scores:{kimhyun:2,maeryeong:1}},
+    {text:"뭔가 신나는 걸 해서 잊어버린다", scores:{seori:2,gumihee:1}},
+  ]},
+  { text:"집에서 나의 포지션은...", choices:[
+    {text:"살림 총책임자. 없으면 돌아가지 않음", scores:{maeryeong:2}},
+    {text:"든든한 버팀목. 잘 드러나지 않지만 꼭 필요함", scores:{daeha:2}},
+    {text:"분위기 메이커. 나 없으면 재미없음", scores:{gumihee:2,seori:1}},
+    {text:"잔소리꾼이지만 누구보다 잘 챙겨줌", scores:{mokjeong:2}},
+    {text:"갈등 중재자. 균형을 맞춰줌", scores:{kimhyun:2}},
+    {text:"사고뭉치지만 귀여워서 용서됨", scores:{seori:2}},
+  ]},
+  { text:"새로운 트렌드나 정보에 대해...", choices:[
+    {text:"필요한 것만 골라서 실용적으로 사용한다", scores:{maeryeong:2}},
+    {text:"그런 거 잘 모르고 크게 관심 없다", scores:{daeha:2,mokjeong:1}},
+    {text:"항상 최신 트렌드를 파악하고 있다", scores:{gumihee:2}},
+    {text:"예전 방식이 더 좋다고 생각한다", scores:{mokjeong:2}},
+    {text:"조용히 스스로 공부해서 알게 된다", scores:{kimhyun:2}},
+    {text:"흥미로운 것만 벼락치기로 파고든다", scores:{seori:2,gumihee:1}},
+  ]},
+  { text:"다 같이 밥 먹을 때 나는...", choices:[
+    {text:"메뉴 정하고 인원 파악해서 준비한다", scores:{maeryeong:2}},
+    {text:"먹을 것 가져오되 조용히 먹는다", scores:{daeha:2}},
+    {text:"분위기 띄우면서 떠들썩하게 먹는다", scores:{gumihee:2,seori:1}},
+    {text:"자기 얘기 많이 하면서 먹는다", scores:{mokjeong:2,gumihee:1}},
+    {text:"다 같이 잘 먹을 수 있게 조율한다", scores:{kimhyun:2}},
+    {text:"제일 많이 먹는다", scores:{seori:2}},
+  ]},
+  { text:"내가 화났을 때...", choices:[
+    {text:"표정 하나 안 변하지만 말이 날카로워진다", scores:{maeryeong:2}},
+    {text:"평소보다 더 말이 없어진다. 근데 진짜 무서움", scores:{daeha:2}},
+    {text:"티가 너무 나고 바로 말해버린다", scores:{gumihee:2}},
+    {text:"잔소리가 많아진다", scores:{mokjeong:2}},
+    {text:"속으로 삭히다가 조용히 전달한다", scores:{kimhyun:2,maeryeong:1}},
+    {text:"금방 잊어버리거나 관심을 다른 데 돌린다", scores:{seori:2}},
+  ]},
+  { text:"자유 시간이 생기면...", choices:[
+    {text:"계획을 세우고 효율적으로 활용한다", scores:{maeryeong:2}},
+    {text:"그냥 아무것도 안 하고 쉰다", scores:{daeha:2}},
+    {text:"SNS 보거나 친구 만나러 간다", scores:{gumihee:2}},
+    {text:"취미 활동이나 자연 가꾸기를 한다", scores:{mokjeong:2}},
+    {text:"책 읽거나 혼자 조용한 걸 한다", scores:{kimhyun:2}},
+    {text:"뭔가 신나는 거 찾아 무조건 움직인다", scores:{seori:2,gumihee:1}},
+  ]},
+  { text:"나의 말투는...", choices:[
+    {text:"직접적이고 간결하다. 에둘러 말 안 함", scores:{maeryeong:2}},
+    {text:"말이 별로 없다. 필요한 말만 한다", scores:{daeha:2}},
+    {text:"솔직하고 감정 표현이 풍부하다", scores:{gumihee:2}},
+    {text:"이야기가 길고 비유를 많이 쓴다", scores:{mokjeong:2}},
+    {text:"다정하고 차분하다. 상대방 배려를 잘 함", scores:{kimhyun:2}},
+    {text:"에너지 넘치고 시끄럽다", scores:{seori:2,gumihee:1}},
+  ]},
+  { text:"나를 한 단어로 표현한다면...", choices:[
+    {text:"믿음직한", scores:{maeryeong:2,kimhyun:1}},
+    {text:"든든한", scores:{daeha:2,mokjeong:1}},
+    {text:"자유로운", scores:{gumihee:2,seori:1}},
+    {text:"따뜻한", scores:{mokjeong:2,kimhyun:1}},
+    {text:"차분한", scores:{kimhyun:2,maeryeong:1}},
+    {text:"에너지넘치는", scores:{seori:2,gumihee:1}},
+  ]},
+];
+
+let currentQ = 0;
+let scores = {};
+let lastResult = null;
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goQuiz() {
+  const btn = document.querySelector('.nav-links button:nth-child(4)');
+  showPage('quiz', btn);
+}
+
+function startQuiz() {
+  currentQ = 0;
+  scores = {maeryeong:0,daeha:0,gumihee:0,mokjeong:0,kimhyun:0,seori:0};
+  document.getElementById('quiz-start-screen').style.display = 'none';
+  document.getElementById('quiz-result-screen').style.display = 'none';
+  document.getElementById('quiz-question-screen').style.display = 'block';
+  renderQ();
+}
+
+function renderQ() {
+  const q = questions[currentQ];
+  document.getElementById('q-num').textContent = 'Q' + (currentQ + 1);
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-label').textContent = '질문 ' + (currentQ+1) + ' / ' + questions.length;
+  const pct = Math.round(currentQ / questions.length * 100);
+  document.getElementById('q-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  const el = document.getElementById('choices');
+  el.innerHTML = '';
+  q.choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-choice';
+    btn.textContent = c.text;
+    btn.onclick = () => pick(c.scores, btn);
+    el.appendChild(btn);
+  });
+}
+
+function pick(scoreMap, btn) {
+  document.querySelectorAll('.quiz-choice').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  Object.entries(scoreMap).forEach(([k,v]) => { scores[k] = (scores[k]||0) + v; });
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) renderQ();
+    else showResult();
+  }, 280);
+}
+
+function showResult() {
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('q-pct').textContent = '100%';
+  const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const ch = characters[top];
+  lastResult = ch;
+
+  document.getElementById('r-emoji').textContent = ch.avatar;
+  document.getElementById('r-rank').textContent = ch.rank + ' · ' + ch.age;
+  document.getElementById('r-name').textContent = ch.name;
+  document.getElementById('r-full').textContent = ch.fullName;
+  const badge = document.getElementById('r-badge');
+  badge.textContent = ch.badgeText;
+  badge.style.cssText = ch.badgeStyle;
+  document.getElementById('r-desc').textContent = ch.desc;
+
+  const details = document.getElementById('r-details');
+  details.innerHTML = ch.traits.map(t =>
+    `<div class="result-detail-item"><div class="dlabel">${t[0]}</div><div class="dval">${t[1]}</div></div>`
+  ).join('');
+
+  document.getElementById('r-room').innerHTML =
+    `<div class="rlabel">방 스타일</div><div class="rtext">${ch.room}</div>`;
+
+  document.getElementById('quiz-question-screen').style.display = 'none';
+  document.getElementById('quiz-result-screen').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function copyResult() {
+  if (!lastResult) return;
+  const text = `[요괴들의 서울살이 쉐어하우스]\n나의 요괴 유형: ${lastResult.name} (${lastResult.badgeText})\n"${lastResult.desc.slice(0,40)}..."`;
+  navigator.clipboard && navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('copy-msg').textContent = '클립보드에 복사됐어요! 친구한테 공유해보세요 :)';
+    setTimeout(() => { document.getElementById('copy-msg').textContent = ''; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
